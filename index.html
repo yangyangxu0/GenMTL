@@ -64,22 +64,22 @@
 <div class="wrap body">
   <section id="video" aria-labelledby="video-title">
     <div class="section-head">
-      <h2 id="video-title">Four tasks on a new video</h2>
-      <p>We applied the NYUD-v2 model to a handheld office sequence from TUM RGB-D without fine-tuning. Each RGB frame is processed independently to predict semantic classes, depth, surface normals, and boundaries.</p>
+      <h2 id="video-title">From indoor scenes to a city street</h2>
+      <p>A truck approaches a San Francisco crosswalk as a bus passes in the opposite lane. GenMTL processes each Waymo RGB frame with the same NYUD-v2 checkpoint and predicts four dense maps without fine-tuning.</p>
     </div>
     <figure class="plate video-plate">
-      <video width="1200" height="626" controls playsinline muted preload="none" poster="./assets/nyud-transfer-poster.webp" aria-label="RGB video and four synchronized GenMTL predictions for a handheld office sequence" aria-describedby="video-caption">
-        <source src="./assets/nyud-transfer.mp4" type="video/mp4">
-        <source src="./assets/nyud-transfer.webm" type="video/webm">
-        <a href="./assets/nyud-transfer.mp4">Download the video</a>
+      <video width="1200" height="808" controls playsinline muted preload="none" poster="./assets/waymo-transfer-poster.webp" aria-label="Waymo front camera and four synchronized predictions from the NYUD-v2 model" aria-describedby="video-caption">
+        <source src="./assets/waymo-transfer.mp4" type="video/mp4">
+        <source src="./assets/waymo-transfer.webm" type="video/webm">
+        <a href="./assets/waymo-transfer.mp4">View the four-task video</a>
       </video>
-      <figcaption id="video-caption"><span>TUM RGB-D · <code>freiburg1_desk</code> · 6 seconds at 8 fps</span><a href="./assets/nyud-transfer.mp4" download>Download MP4</a></figcaption>
+      <figcaption id="video-caption"><span>Waymo Open Dataset · San Francisco · Front camera · 6 seconds at 8 fps</span></figcaption>
     </figure>
-    <p class="video-reading">In the opening frame, the boundary map traces both monitors and the normals distinguish their upright faces from the desktop. The semantic head assigns both screens to the broad NYUD-v2 class <code>otherprop</code>.</p>
+    <p class="video-reading">In the opening frame, the boundary map traces the truck and the normals distinguish its upright rear face from the road. At five points across the clip, the depth head places the sampled patch on the truck behind the foreground asphalt. The semantic head assigns the asphalt patch to <code>floor</code> and most of the truck patch to <code>otherfurniture</code>, two of its 40 indoor classes.</p>
     <details class="video-settings"><summary>Model and inference settings</summary>
-      <p>All four outputs use the same Wan2.1-14B checkpoint with rank-32 task adapters, selected by semantic mIoU on NYUD-v2. Semantic segmentation averages class probabilities over six scales and their horizontal flips. Depth, normals, and boundaries each use one unflipped 560 × 720 view. Depth colors use a fixed 0–4 m range throughout the clip.</p>
+      <p>All four tasks use the same Wan2.1-14B checkpoint with rank-32 task adapters, selected by semantic mIoU on NYUD-v2. Semantic segmentation averages class probabilities over six scales and their horizontal flips. Depth, normals, and boundaries each use one unflipped 560 × 720 view. Each frame is processed independently. The depth panel uses one fixed color scale throughout.</p>
     </details>
-    <p class="video-credit">RGB excerpt from the <a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D benchmark</a> by Jürgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard and Daniel Cremers (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We sampled the clip and added the synchronized predictions.</p>
+    <p class="video-credit">RGB excerpt courtesy of Waymo LLC. <cite>Waymo Open Dataset: An autonomous driving dataset</cite> (2019–2025). <a href="https://waymo.com/open/">Dataset</a> · <a href="https://waymo.com/open/terms/">Waymo Dataset License Agreement for Non-Commercial Use</a>.</p>
   </section>
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">
