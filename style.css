@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  color: #202825;
+  font: 100%/1.6 "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+main { width: min(56rem, 91%); margin: 0 auto; padding-bottom: 3rem; }
+header { text-align: center; padding: clamp(2.25rem, 6vw, 4.5rem) 0 2.2rem; }
+.project { color: #216152; font-weight: 700; font-size: 1.12rem; margin: 0 0 .6rem; }
+h1, h2 { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; line-height: 1.12; text-wrap: balance; }
+h1 { max-width: 24ch; margin: 0 auto 1rem; font-size: clamp(2.15rem, 5vw, 3.8rem); letter-spacing: -.045em; }
+h2 { margin: 0 0 .75rem; font-size: clamp(1.65rem, 3.5vw, 2.25rem); letter-spacing: -.025em; }
+p { margin: 0; }
+.authors { font-size: 1.05rem; }
+.affiliations, figcaption { color: #505c56; font-size: .94rem; }
+.affiliations span { display: inline-block; margin: 0 .32rem; }
+sup { font-size: .7em; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.35rem; margin-top: 1rem; }
+a { color: #1a6051; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #246e5b; outline-offset: 4px; }
+section { border-top: 1px solid #dce2de; padding: 1.9rem 0; }
+section > p { max-width: 75ch; }
+figure { margin: 1.25rem 0 0; }
+figure + figure { margin-top: 1.8rem; }
+figure a { display: block; }
+img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .45rem; }
+.source { margin-top: 1.25rem; }
