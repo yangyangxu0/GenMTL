@@ -8,4 +8,6 @@ The street-scene figure pairs a short FRONT-camera excerpt from Waymo validation
 
 The Waymo player switches between raw predictions and a display with temporally stabilized semantic labels at the same playback time. The stabilized view uses neighboring RGB frames to align class predictions before voting. Both videos share the same class palette and the same depth, surface-normal and boundary predictions.
 
+The original-Wan comparison uses the same Waymo excerpt with the pretrained [Wan2.1-T2V-14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) generator. Each task prompt starts from the same noise-corrupted encoding of the RGB clip. The four panels are videos from the original VAE decoder. Colors in this comparison carry no prescribed class IDs or metric units.
+
 The earlier office example uses an excerpt from the [freiburg1_desk RGB movie](https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_desk-rgb.avi) by Jürgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard and Daniel Cremers, [TUM RGB-D Benchmark](https://cvg.cit.tum.de/data/datasets/rgbd-dataset), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GenMTL sampled the footage and added four prediction panels.

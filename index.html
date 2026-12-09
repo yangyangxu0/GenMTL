@@ -80,7 +80,7 @@
         <source src="./assets/waymo-temporal.webm" type="video/webm">
         <a href="./assets/waymo-temporal.mp4">View the four-task video</a>
       </video>
-      <figcaption id="video-caption"><span>Waymo Open Dataset · San Francisco · Front camera · 6 seconds at 8 fps</span></figcaption>
+      <figcaption id="video-caption"><span>Waymo Open Dataset · San Francisco · Front camera · 6 seconds at 8 fps</span><a href="#wan-base">Compare with the original Wan model</a></figcaption>
     </figure>
     <noscript><p><a href="./assets/waymo-transfer.mp4">View the original frame-by-frame predictions</a></p></noscript>
     <p class="video-reading">The stabilized view aligns labels from up to four earlier and four later frames using optical flow. Reliable matches vote on the displayed class. Color changes are still visible on the approaching bus. Both views show the same depth, surface normals, and boundaries.</p>
@@ -90,6 +90,23 @@
       <p>Both views use the same 40-color semantic palette. Across the 47 adjacent-frame pairs, 85.4% of pixels had a match that passed the flow and color checks. Among these matches, the class changed 7.68% of the time in the raw video and 2.69% after the offline vote. This measures temporal consistency on this clip.</p>
     </details>
     <p class="video-credit">RGB excerpt courtesy of Waymo LLC. <cite>Waymo Open Dataset: An autonomous driving dataset</cite> (2019–2025). <a href="https://waymo.com/open/">Dataset</a> · <a href="https://waymo.com/open/terms/">Waymo Dataset License Agreement for Non-Commercial Use</a>.</p>
+  </section>
+  <section id="wan-base" aria-labelledby="wan-base-title">
+    <div class="section-head">
+      <h2 id="wan-base-title">The same clip through the original Wan model</h2>
+      <p>We gave the unadapted Wan2.1-T2V-14B four prompts, one for each task. Each generation starts from the same noisy encoding of the Waymo clip. The four panels show the RGB videos decoded by Wan’s own VAE.</p>
+    </div>
+    <figure class="plate video-plate">
+      <video width="1200" height="808" controls playsinline muted preload="none" poster="./assets/waymo-wan21-base-poster.webp" aria-label="Waymo input and original Wan RGB generations prompted for four dense tasks" aria-describedby="wan-base-caption">
+        <source src="./assets/waymo-wan21-base.mp4" type="video/mp4">
+        <a href="./assets/waymo-wan21-base.mp4">View the original Wan model’s outputs</a>
+      </video>
+      <figcaption id="wan-base-caption"><span>Original Wan2.1-T2V-14B · Video-to-video generation · Four task prompts</span><a href="#video">Compare with GenMTL</a></figcaption>
+    </figure>
+    <p class="video-reading">All four prompts produced photographic street scenes in this run. The segmentation and surface-normal views preserve the paint on the truck. At 2.4 seconds the bus is still blue in the depth view, and the boundary view shows textured asphalt around the crosswalk. The colors in these clips have no calibrated mapping to class IDs, meters, normal directions, or boundary confidence.</p>
+    <details class="video-settings"><summary>Generation settings</summary>
+      <p>Wan’s original text encoder, diffusion transformer, and VAE process the clip at 720 × 480. Each prompt uses the same initial latent (seed 42), editing strength 0.65, and guidance scale 5.0. The flow-matching Euler scheduler executes 19 steps from a 30-step schedule. The last input frame is repeated once for the temporal VAE and trimmed after decoding. <a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-14B">Model card</a> · <a href="https://huggingface.co/docs/diffusers/api/pipelines/wan#diffusers.WanVideoToVideoPipeline">Video-to-video pipeline</a>.</p>
+    </details>
   </section>
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">
