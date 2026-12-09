@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#161722">
   <meta name="description" content="One RGB image, multiple dense predictions. Explore how GenMTL uses a shared video generator for segmentation, depth, surface normals and boundaries.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <script src="./page.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="mast-inner wrap">
     <a class="brand" href="#main" aria-label="GenMTL home"><span class="mark" aria-hidden="true"></span>GenMTL</a>
-    <nav aria-label="Sections"><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
+    <nav aria-label="Sections"><a href="#video">Video</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
 </div></header>
 <main id="main">
 <div class="cover">
@@ -62,6 +62,25 @@
 </div>
 
 <div class="wrap body">
+  <section id="video" aria-labelledby="video-title">
+    <div class="section-head">
+      <h2 id="video-title">Four tasks on a new video</h2>
+      <p>We applied the NYUD-v2 model to a handheld office sequence from TUM RGB-D without fine-tuning. Each RGB frame is processed independently to predict semantic classes, depth, surface normals, and boundaries.</p>
+    </div>
+    <figure class="plate video-plate">
+      <video width="1200" height="626" controls playsinline muted preload="none" poster="./assets/nyud-transfer-poster.webp" aria-label="RGB video and four synchronized GenMTL predictions for a handheld office sequence" aria-describedby="video-caption">
+        <source src="./assets/nyud-transfer.mp4" type="video/mp4">
+        <source src="./assets/nyud-transfer.webm" type="video/webm">
+        <a href="./assets/nyud-transfer.mp4">Download the video</a>
+      </video>
+      <figcaption id="video-caption"><span>TUM RGB-D · <code>freiburg1_desk</code> · 6 seconds at 8 fps</span><a href="./assets/nyud-transfer.mp4" download>Download MP4</a></figcaption>
+    </figure>
+    <p class="video-reading">In the opening frame, the boundary map traces both monitors and the normals distinguish their upright faces from the desktop. The semantic head assigns both screens to the broad NYUD-v2 class <code>otherprop</code>.</p>
+    <details class="video-settings"><summary>Model and inference settings</summary>
+      <p>All four outputs use the same Wan2.1-14B checkpoint with rank-32 task adapters, selected by semantic mIoU on NYUD-v2. Semantic segmentation averages class probabilities over six scales and their horizontal flips. Depth, normals, and boundaries each use one unflipped 560 × 720 view. Depth colors use a fixed 0–4 m range throughout the clip.</p>
+    </details>
+    <p class="video-credit">RGB excerpt from the <a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D benchmark</a> by Jürgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard and Daniel Cremers (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We sampled the clip and added the synchronized predictions.</p>
+  </section>
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">
       <h2 id="method-title">Method</h2>
