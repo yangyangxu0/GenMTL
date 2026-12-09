@@ -3,45 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GenMTL turns a pretrained video generator into a multi-task dense predictor. Read the paper and explore its figures.">
+  <meta name="theme-color" content="#161722">
+  <meta name="description" content="GenMTL adapts a frozen video generator for dense visual prediction. Explore the predictions and figures from the paper.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./page.js" defer></script>
 </head>
 <body>
-<main>
-  <header>
-    <p class="project">GenMTL</p>
-    <h1>Generative Models are Generalist Multi-Task Dense Predictors</h1>
-    <p class="authors">Yangyang Xu<sup>1</sup>, Yingjie Wang<sup>2</sup>, Xi Ye<sup>1</sup>, Jun Zhu<sup>1</sup></p>
-    <p class="affiliations"><span><sup>1</sup> Tsinghua University</span> <span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
-    <nav aria-label="Paper resources">
-      <a href="https://arxiv.org/pdf/2611.41576v1">Paper (PDF)</a>
-      <a href="https://arxiv.org/abs/2611.41576v1">arXiv</a>
-      <a href="./genmtl.bib" download>BibTeX</a>
-    </nav>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="mast-inner wrap">
+    <a class="brand" href="#main" aria-label="GenMTL home"><span class="mark" aria-hidden="true"></span>GenMTL</a>
+    <nav aria-label="Sections"><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
+</div></header>
+<main id="main">
+<div class="cover">
+  <div class="hero wrap">
+    <div class="byline">
+      <p class="edition">arXiv · November 2026</p>
+      <h1 id="title">Generative Models are Generalist <em>Multi-Task Dense Predictors</em></h1>
+      <p class="authors"><span>Yangyang Xu<sup>1</sup></span>, <span>Yingjie Wang<sup>2</sup></span>, <span>Xi Ye<sup>1</sup></span>, <span>Jun Zhu<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Tsinghua University</span><span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
+      <nav class="resources" aria-label="Paper resources">
+        <a class="primary" href="https://arxiv.org/pdf/2611.41576v1">Read the paper <small>PDF</small></a>
+        <a href="https://arxiv.org/abs/2611.41576v1">arXiv</a><a href="./genmtl.bib" download>BibTeX</a>
+      </nav>
+    </div>
+    <figure class="compare-card">
+      <div class="viewer-labels"><span>RGB input</span><span>Predicted normals</span></div>
+      <div class="wipe" id="wipe">
+        <img src="./assets/hero-normals.webp" width="560" height="425" alt="Predicted surface normals in an office with a desk and a partition.">
+        <img class="original" src="./assets/hero-rgb.webp" width="560" height="425" alt="RGB photograph of the same NYUD-v2 office.">
+        <span class="divider" aria-hidden="true"><span class="grip" hidden>‹ ›</span></span>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Percentage of the office shown as RGB" hidden>
+      </div>
+      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">NYUD-v2 · Fig. 2(b)</a><span id="drag-hint" hidden>Drag to compare</span></figcaption>
+    </figure>
+  </div>
+</div>
 
-  <section aria-labelledby="method">
-    <h2 id="method">Method</h2>
-    <p>GenMTL adapts a frozen Wan2.1 video generator for dense prediction. Each requested task uses its own LoRA adapter and one transformer pass. A task-specific head combines the final transformer features with the predicted latent to produce a dense output.</p>
-    <figure>
-      <a href="./assets/paper-method.webp" aria-label="Open the full architecture figure"><img src="./assets/paper-method.webp" width="2150" height="799" alt="GenMTL architecture showing image and instruction encoding, task-routed LoRA in the frozen transformer, and feature–latent fusion in each prediction head."></a>
-      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=3">Figure 1.</a> GenMTL architecture.</figcaption>
+<div class="wrap body">
+  <section id="method" aria-labelledby="method-title">
+    <div class="section-head">
+      <h2 id="method-title">Method</h2>
+      <p>GenMTL encodes each image once with the frozen VAE of Wan2.1-T2V-14B. Each requested task activates its own LoRA adapter for one transformer pass. Its prediction head fuses the final transformer features with the predicted latent.</p>
+    </div>
+    <figure class="plate">
+      <a class="figure-link" href="./assets/paper-method.webp" data-title="GenMTL architecture" aria-label="Enlarge the GenMTL architecture figure">
+        <img src="./assets/paper-method.webp" width="2150" height="799" loading="lazy" alt="GenMTL architecture with text and image encoding, task-routed LoRA in the frozen transformer, and feature–latent fusion in each head.">
+      </a>
+      <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=3">Figure 1.</a> GenMTL architecture</span><a href="./assets/paper-method.webp" class="enlarge" data-title="GenMTL architecture">Enlarge</a></figcaption>
     </figure>
   </section>
 
-  <section aria-labelledby="comparisons">
-    <h2 id="comparisons">Qualitative comparisons</h2>
-    <figure>
-      <a href="./assets/paper-pascal.webp" aria-label="Open the full PASCAL-Context comparison"><img loading="lazy" src="./assets/paper-pascal.webp" width="1700" height="815" alt="PASCAL-Context reference maps and predictions from TaskPrompter, TaskDiffusion and GenMTL across five dense prediction tasks."></a>
-      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(a).</a> PASCAL-Context comparisons with TaskPrompter and TaskDiffusion.</figcaption>
-    </figure>
-    <figure>
-      <a href="./assets/paper-nyud.webp" aria-label="Open the full NYUD-v2 comparison"><img loading="lazy" src="./assets/paper-nyud.webp" width="1700" height="1168" alt="NYUD-v2 reference maps and predictions from SAM, SAK and GenMTL for semantics, depth, surface normals and boundaries."></a>
-      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(b).</a> NYUD-v2 comparisons with SAM and SAK.</figcaption>
-    </figure>
-    <p class="source"><a href="https://arxiv.org/html/2611.41576v1#S4">View all benchmark results in the paper</a></p>
+  <section id="comparisons" aria-labelledby="gallery-title">
+    <div class="gallery-head"><h2 id="gallery-title">Qualitative comparisons</h2><a href="https://arxiv.org/html/2611.41576v1#S4">Benchmark results</a></div>
+    <fieldset class="gallery">
+      <legend class="sr-only">Choose a dataset for the comparison figure</legend>
+      <input class="radio" type="radio" id="pascal" name="dataset" checked><label for="pascal">PASCAL-Context</label>
+      <input class="radio" type="radio" id="nyud" name="dataset"><label for="nyud">NYUD-v2</label>
+      <figure class="plate panel pascal-panel">
+        <a class="figure-link" href="./assets/paper-pascal.webp" data-title="PASCAL-Context comparison" aria-label="Enlarge the PASCAL-Context comparison"><img loading="lazy" src="./assets/paper-pascal.webp" width="1700" height="815" alt="PASCAL-Context reference maps and predictions from TaskPrompter, TaskDiffusion and GenMTL across five tasks."></a>
+        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(a).</a> PASCAL-Context</span><a class="enlarge" href="./assets/paper-pascal.webp" data-title="PASCAL-Context comparison">Enlarge</a></figcaption>
+      </figure>
+      <figure class="plate panel nyud-panel">
+        <a class="figure-link" href="./assets/paper-nyud.webp" data-title="NYUD-v2 comparison" aria-label="Enlarge the NYUD-v2 comparison"><img loading="lazy" src="./assets/paper-nyud.webp" width="1700" height="1168" alt="NYUD-v2 reference maps and predictions from SAM, SAK and GenMTL for semantics, depth, normals and boundaries."></a>
+        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(b).</a> NYUD-v2</span><a class="enlarge" href="./assets/paper-nyud.webp" data-title="NYUD-v2 comparison">Enlarge</a></figcaption>
+      </figure>
+    </fieldset>
   </section>
+</div>
 </main>
+<dialog id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-bar"><strong id="lightbox-title">Paper figure</strong><div><a id="lightbox-file" href="./assets/paper-method.webp">Original image</a><form method="dialog"><button aria-label="Close enlarged figure" autofocus>Close</button></form></div></div>
+  <img id="lightbox-image" alt="">
+</dialog>
 </body>
 </html>
