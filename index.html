@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161722">
-  <meta name="description" content="GenMTL adapts a frozen video generator for dense visual prediction. Explore the predictions and figures from the paper.">
+  <meta name="description" content="One RGB image, multiple dense predictions. Explore how GenMTL uses a shared video generator for segmentation, depth, surface normals and boundaries.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script src="./page.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="./page.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,10 @@
   <div class="hero wrap">
     <div class="byline">
       <p class="edition">arXiv · November 2026</p>
-      <h1 id="title">Generative Models are Generalist <em>Multi-Task Dense Predictors</em></h1>
+      <h1 id="title">Generative Models are Generalist <em><span>Multi-Task</span> Dense Predictors</em></h1>
+      <p class="lead">GenMTL adapts one frozen video generator to label a scene, estimate depth and surface orientation, and trace object boundaries from the same RGB image.</p>
+    </div>
+    <div class="credits">
       <p class="authors"><span>Yangyang Xu<sup>1</sup></span>, <span>Yingjie Wang<sup>2</sup></span>, <span>Xi Ye<sup>1</sup></span>, <span>Jun Zhu<sup>1</sup></span></p>
       <p class="affiliations"><span><sup>1</sup> Tsinghua University</span><span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
       <nav class="resources" aria-label="Paper resources">
@@ -28,15 +31,32 @@
         <a href="https://arxiv.org/abs/2611.41576v1">arXiv</a><a href="./genmtl.bib" download>BibTeX</a>
       </nav>
     </div>
-    <figure class="compare-card">
-      <div class="viewer-labels"><span>RGB input</span><span>Predicted normals</span></div>
-      <div class="wipe" id="wipe">
-        <img src="./assets/hero-normals.webp" width="560" height="425" alt="Predicted surface normals in an office with a desk and a partition.">
-        <img class="original" src="./assets/hero-rgb.webp" width="560" height="425" alt="RGB photograph of the same NYUD-v2 office.">
-        <span class="divider" aria-hidden="true"><span class="grip" hidden>‹ ›</span></span>
-        <input id="split" type="range" min="0" max="100" value="50" aria-label="Percentage of the office shown as RGB" hidden>
+    <figure class="task-card" id="multi-figure">
+      <figcaption><strong>One image, four tasks</strong><a href="https://arxiv.org/pdf/2611.41576v1#page=8">NYUD-v2 · Fig. 2(b)</a></figcaption>
+      <div class="task-flow">
+        <a class="tile input" href="./assets/hero-rgb.webp" data-title="RGB input">
+          <img src="./assets/hero-rgb.webp" width="560" height="425" alt="RGB photograph of an office with a desk, chair and partition.">
+          <span>RGB input</span>
+        </a>
+        <div class="predictions">
+          <a class="tile" href="./assets/hero-semseg.webp" data-title="Semantic segmentation">
+            <img src="./assets/hero-semseg.webp" width="560" height="425" alt="The office divided into semantic classes, including the large partition and the furniture.">
+            <span>Semantic segmentation</span>
+          </a>
+          <a class="tile" href="./assets/hero-depth.webp" data-title="Depth">
+            <img src="./assets/hero-depth.webp" width="560" height="425" alt="Predicted depth across the partition, desk and back wall of the office.">
+            <span>Depth</span>
+          </a>
+          <a class="tile" href="./assets/hero-normals.webp" data-title="Surface normals">
+            <img src="./assets/hero-normals.webp" width="560" height="425" alt="Predicted surface orientations of the same office, encoded in color.">
+            <span>Surface normals</span>
+          </a>
+          <a class="tile" href="./assets/hero-boundaries.webp" data-title="Boundaries">
+            <img src="./assets/hero-boundaries.webp" width="560" height="425" alt="Predicted outlines of the desk, furniture and partition in the same office.">
+            <span>Boundaries</span>
+          </a>
+        </div>
       </div>
-      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">NYUD-v2 · Fig. 2(b)</a><span id="drag-hint" hidden>Drag to compare</span></figcaption>
     </figure>
   </div>
 </div>
@@ -45,7 +65,7 @@
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">
       <h2 id="method-title">Method</h2>
-      <p>GenMTL encodes each image once with the frozen VAE of Wan2.1-T2V-14B. Each requested task activates its own LoRA adapter for one transformer pass. Its prediction head fuses the final transformer features with the predicted latent.</p>
+      <p>A frozen Wan2.1-T2V-14B VAE encodes the image once. For each requested task, its instruction and LoRA adapter condition one transformer pass. The head combines transformer features with the predicted latent to output class labels, depths, orientations, or boundary responses.</p>
     </div>
     <figure class="plate">
       <a class="figure-link" href="./assets/paper-method.webp" data-title="GenMTL architecture" aria-label="Enlarge the GenMTL architecture figure">
@@ -59,15 +79,15 @@
     <div class="gallery-head"><h2 id="gallery-title">Qualitative comparisons</h2><a href="https://arxiv.org/html/2611.41576v1#S4">Benchmark results</a></div>
     <fieldset class="gallery">
       <legend class="sr-only">Choose a dataset for the comparison figure</legend>
-      <input class="radio" type="radio" id="pascal" name="dataset" checked><label for="pascal">PASCAL-Context</label>
-      <input class="radio" type="radio" id="nyud" name="dataset"><label for="nyud">NYUD-v2</label>
+      <input class="radio" type="radio" id="pascal" name="dataset" checked><label for="pascal">PASCAL-Context · 5 tasks</label>
+      <input class="radio" type="radio" id="nyud" name="dataset"><label for="nyud">NYUD-v2 · 4 tasks</label>
       <figure class="plate panel pascal-panel">
         <a class="figure-link" href="./assets/paper-pascal.webp" data-title="PASCAL-Context comparison" aria-label="Enlarge the PASCAL-Context comparison"><img loading="lazy" src="./assets/paper-pascal.webp" width="1700" height="815" alt="PASCAL-Context reference maps and predictions from TaskPrompter, TaskDiffusion and GenMTL across five tasks."></a>
-        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(a).</a> PASCAL-Context</span><a class="enlarge" href="./assets/paper-pascal.webp" data-title="PASCAL-Context comparison">Enlarge</a></figcaption>
+        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(a).</a> Semantic segmentation, human parts, saliency, surface normals, and boundaries.</span><a class="enlarge" href="./assets/paper-pascal.webp" data-title="PASCAL-Context comparison">Enlarge</a></figcaption>
       </figure>
       <figure class="plate panel nyud-panel">
         <a class="figure-link" href="./assets/paper-nyud.webp" data-title="NYUD-v2 comparison" aria-label="Enlarge the NYUD-v2 comparison"><img loading="lazy" src="./assets/paper-nyud.webp" width="1700" height="1168" alt="NYUD-v2 reference maps and predictions from SAM, SAK and GenMTL for semantics, depth, normals and boundaries."></a>
-        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(b).</a> NYUD-v2</span><a class="enlarge" href="./assets/paper-nyud.webp" data-title="NYUD-v2 comparison">Enlarge</a></figcaption>
+        <figcaption><span><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(b).</a> Semantic segmentation, depth, surface normals, and boundaries.</span><a class="enlarge" href="./assets/paper-nyud.webp" data-title="NYUD-v2 comparison">Enlarge</a></figcaption>
       </figure>
     </fieldset>
   </section>
@@ -75,7 +95,8 @@
 </main>
 <dialog id="lightbox" aria-labelledby="lightbox-title">
   <div class="lightbox-bar"><strong id="lightbox-title">Paper figure</strong><div><a id="lightbox-file" href="./assets/paper-method.webp">Original image</a><form method="dialog"><button aria-label="Close enlarged figure" autofocus>Close</button></form></div></div>
-  <img id="lightbox-image" alt="">
+  <div class="lightbox-view"><img id="lightbox-image" alt=""><img id="rgb-overlay" src="./assets/hero-rgb.webp" width="560" height="425" alt="" hidden></div>
+  <div id="rgb-controls" hidden><label for="rgb-share">Compare with RGB</label><input type="range" id="rgb-share" min="0" max="100" value="0"><output for="rgb-share">0% RGB</output></div>
 </dialog>
 </body>
 </html>
