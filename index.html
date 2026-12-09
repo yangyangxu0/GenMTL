@@ -2,117 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-
-
-  
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#143d35">
-  <meta name="description" content="GenMTL adapts a frozen video generator to predict semantics, depth, surface normals and boundaries. Explore the paper, predictions and benchmark results.">
+  <meta name="description" content="GenMTL turns a pretrained video generator into a multi-task dense predictor. Read the paper and explore its figures.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="wrap mast">
-    <a class="wordmark" href="#content" aria-label="GenMTL home"><span class="glyph" aria-hidden="true"></span>GenMTL</a>
-    <nav aria-label="Page sections"><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
-  </div>
-</header>
-<main id="content">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="intro">
-        <p class="kicker">arXiv preprint &nbsp; / &nbsp; November 2026</p>
-        <h1>Generative Models are Generalist <em>Multi-Task Dense Predictors</em></h1>
-        <p class="authors">Yangyang Xu<sup>1</sup>, Yingjie Wang<sup>2</sup>, Xi Ye<sup>1</sup>, Jun Zhu<sup>1</sup></p>
-        <p class="affils"><sup>1</sup> Tsinghua University<br><sup>2</sup> Beijing University of Posts and Telecommunications</p>
-        <div class="actions"><a class="button primary" href="https://arxiv.org/pdf/2611.41576">Read the paper <span>PDF</span></a><a class="button secondary" href="https://arxiv.org/abs/2611.41576">arXiv</a></div>
-      </div>
-      <figure class="viewer">
-        <figcaption><strong>NYUD-v2</strong><span>Indoor scene · 0774</span></figcaption>
-        <fieldset class="switcher">
-          <legend class="sr">Choose a view of the same NYUD-v2 kitchen</legend>
-          <input class="sr" type="radio" name="view" id="rgb" checked><label for="rgb">RGB</label>
-          <input class="sr" type="radio" name="view" id="semseg"><label for="semseg">Semantics</label>
-          <input class="sr" type="radio" name="view" id="depth"><label for="depth">Depth</label>
-          <input class="sr" type="radio" name="view" id="normal"><label for="normal">Normals</label>
-          <input class="sr" type="radio" name="view" id="edge"><label for="edge">Boundaries</label>
-          <div class="canvas">
-            <img class="v-rgb" src="./assets/nyud-rgb.webp" alt="RGB photograph of a kitchen in NYUD-v2.">
-            <img class="v-semseg" src="./assets/nyud-semseg.webp" alt="Predicted semantic classes for the same kitchen, shown in discrete colors.">
-            <img class="v-depth" src="./assets/nyud-depth.webp" alt="Predicted depth for the same kitchen, shown as a color map.">
-            <img class="v-normal" src="./assets/nyud-normal.webp" alt="Predicted surface orientations for the same kitchen, encoded as colors.">
-            <img class="v-edge" src="./assets/nyud-edge.webp" alt="Predicted boundary responses for the same kitchen.">
-          </div>
-        </fieldset>
-      </figure>
-    </div>
+<main>
+  <header>
+    <p class="project">GenMTL</p>
+    <h1>Generative Models are Generalist Multi-Task Dense Predictors</h1>
+    <p class="authors">Yangyang Xu<sup>1</sup>, Yingjie Wang<sup>2</sup>, Xi Ye<sup>1</sup>, Jun Zhu<sup>1</sup></p>
+    <p class="affiliations"><span><sup>1</sup> Tsinghua University</span> <span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
+    <nav aria-label="Paper resources">
+      <a href="https://arxiv.org/pdf/2611.41576v1">Paper (PDF)</a>
+      <a href="https://arxiv.org/abs/2611.41576v1">arXiv</a>
+      <a href="./genmtl.bib" download>BibTeX</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="method">
+    <h2 id="method">Method</h2>
+    <p>GenMTL adapts a frozen Wan2.1 video generator for dense prediction. Each requested task uses its own LoRA adapter and one transformer pass. A task-specific head combines the final transformer features with the predicted latent to produce a dense output.</p>
+    <figure>
+      <a href="./assets/paper-method.webp" aria-label="Open the full architecture figure"><img src="./assets/paper-method.webp" width="2150" height="799" alt="GenMTL architecture showing image and instruction encoding, task-routed LoRA in the frozen transformer, and feature–latent fusion in each prediction head."></a>
+      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=3">Figure 1.</a> GenMTL architecture.</figcaption>
+    </figure>
   </section>
-  <section class="wrap section method" id="method">
-    <div><p class="kicker">Method</p><h2>From video generation to dense prediction</h2></div>
-    <div class="bodycopy">
-      <p>GenMTL uses a frozen Wan2.1-T2V-14B video generator to read a single RGB image. The VAE encodes the image once. For each requested task, its text instruction and LoRA adapter condition one transformer pass at timestep zero.</p>
-      <p>The prediction head combines the final transformer features with the predicted latent. Each head produces its own output, from discrete semantic labels to continuous depths and surface orientations.</p>
-      <a class="text-link" href="https://arxiv.org/html/2611.41576v1#S3">Read the method in the paper</a>
-    </div>
-  </section>
-  <section id="gallery" class="gallery-band">
-    <div class="wrap section gallery">
-      <p class="kicker">Qualitative results</p>
-      <h2>One image, five PASCAL-Context predictions</h2>
-      <p class="section-desc">In sample 2009_005185, compare the silhouette of the person on the bed with the part labels and surface orientations inside it. Select a panel to see the full image.</p>
-      <div class="gallery-grid">
-        <figure><a href="./assets/pascal-rgb.webp"><img loading="lazy" src="./assets/pascal-rgb.webp" alt="Full-resolution RGB input from PASCAL-Context"></a><figcaption>RGB input</figcaption></figure>
-        <figure><a href="./assets/pascal-semseg.webp"><img loading="lazy" src="./assets/pascal-semseg.webp" alt="Full-resolution semantic segmentation prediction"></a><figcaption>Semantic segmentation</figcaption></figure>
-        <figure><a href="./assets/pascal-parts.webp"><img loading="lazy" src="./assets/pascal-parts.webp" alt="Full-resolution human-part segmentation prediction"></a><figcaption>Human parts</figcaption></figure>
-        <figure><a href="./assets/pascal-saliency.webp"><img loading="lazy" src="./assets/pascal-saliency.webp" alt="Full-resolution saliency prediction"></a><figcaption>Saliency</figcaption></figure>
-        <figure><a href="./assets/pascal-normal.webp"><img loading="lazy" src="./assets/pascal-normal.webp" alt="Full-resolution surface normal prediction"></a><figcaption>Surface normals</figcaption></figure>
-        <figure><a href="./assets/pascal-edge.webp"><img loading="lazy" src="./assets/pascal-edge.webp" alt="Full-resolution semantic boundary prediction"></a><figcaption>Boundaries</figcaption></figure>
-      </div>
-    </div>
-  </section>
-  <section id="results" class="wrap section results">
-    <p class="kicker">Benchmarks</p>
-    <h2>Dense prediction across three datasets</h2>
-    <p class="section-desc">GenMTL uses a separate model for each benchmark. Scores are from Tables 1–3 in the preprint. Arrows show the preferred direction.</p>
-    <div class="score-grid">
-      <div class="scores"><h3>NYUD-v2</h3><dl>
-        <div><dt>Semantic mIoU ↑</dt><dd>63.25</dd></div>
-        <div><dt>Depth RMSE ↓</dt><dd>0.3815</dd></div>
-        <div><dt>Normal mean error ↓</dt><dd>15.23°</dd></div>
-        <div><dt>Boundary ODS ↑</dt><dd>82.40</dd></div>
-      </dl></div>
-      <div class="scores"><h3>PASCAL-Context</h3><dl>
-        <div><dt>Semantic mIoU ↑</dt><dd>84.56</dd></div>
-        <div><dt>Human-part mIoU ↑</dt><dd>80.59</dd></div>
-        <div><dt>Saliency maxF ↑</dt><dd>85.21</dd></div>
-        <div><dt>Normal mean error ↓</dt><dd>13.50°</dd></div>
-        <div><dt>Boundary ODS ↑</dt><dd>79.10</dd></div>
-      </dl></div>
-      <div class="scores"><h3>Cityscapes</h3><dl>
-        <div><dt>7-class semantic mIoU ↑</dt><dd>88.91</dd></div>
-        <div><dt>Pixel accuracy ↑</dt><dd>97.17%</dd></div>
-        <div><dt>Depth absolute error ↓</dt><dd>0.0094</dd></div>
-        <div><dt>Depth relative error ↓</dt><dd>28.4684</dd></div>
-      </dl></div>
-    </div>
-    <a class="text-link" href="https://arxiv.org/html/2611.41576v1#S4">View the full comparisons</a>
-  </section>
-  <section class="cite-band" id="cite">
-    <div class="wrap section cite">
-      <div><h2>Cite GenMTL</h2><a class="text-link" href="./genmtl.bib" download>Download BibTeX</a></div>
-      <pre aria-label="BibTeX citation"><code>@misc{xu2026genmtl,
-  title = {Generative Models are Generalist Multi-Task Dense Predictors},
-  author = {Xu, Yangyang and Wang, Yingjie and Ye, Xi and Zhu, Jun},
-  year = {2026},
-  eprint = {2611.41576},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV}
-}</code></pre>
-    </div>
+
+  <section aria-labelledby="comparisons">
+    <h2 id="comparisons">Qualitative comparisons</h2>
+    <figure>
+      <a href="./assets/paper-pascal.webp" aria-label="Open the full PASCAL-Context comparison"><img loading="lazy" src="./assets/paper-pascal.webp" width="1700" height="815" alt="PASCAL-Context reference maps and predictions from TaskPrompter, TaskDiffusion and GenMTL across five dense prediction tasks."></a>
+      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(a).</a> PASCAL-Context comparisons with TaskPrompter and TaskDiffusion.</figcaption>
+    </figure>
+    <figure>
+      <a href="./assets/paper-nyud.webp" aria-label="Open the full NYUD-v2 comparison"><img loading="lazy" src="./assets/paper-nyud.webp" width="1700" height="1168" alt="NYUD-v2 reference maps and predictions from SAM, SAK and GenMTL for semantics, depth, surface normals and boundaries."></a>
+      <figcaption><a href="https://arxiv.org/pdf/2611.41576v1#page=8">Figure 2(b).</a> NYUD-v2 comparisons with SAM and SAK.</figcaption>
+    </figure>
+    <p class="source"><a href="https://arxiv.org/html/2611.41576v1#S4">View all benchmark results in the paper</a></p>
   </section>
 </main>
-<footer class="wrap foot"><span>GenMTL</span><p>Dataset credits &nbsp; <a href="https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html">NYU Depth V2</a> · <a href="https://cs.stanford.edu/~roozbeh/pascal-context/">PASCAL-Context</a> · <a href="https://www.cityscapes-dataset.com/">Cityscapes</a></p></footer>
 </body>
 </html>
