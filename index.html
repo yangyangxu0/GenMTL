@@ -3,59 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161722">
+  <meta name="theme-color" content="#f7f6f0">
   <meta name="description" content="One RGB image, multiple dense predictions. Explore how GenMTL uses a shared video generator for segmentation, depth, surface normals and boundaries.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script src="./page.js?v=6" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/instrument-serif.woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script src="./page.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="mast-inner wrap">
-    <a class="brand" href="#main" aria-label="GenMTL home"><span class="mark" aria-hidden="true"></span>GenMTL</a>
+    <a class="brand" href="#main" aria-label="GenMTL home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GenMTL</a>
     <nav aria-label="Sections"><a href="#cityscapes">Videos</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
 </div></header>
 <main id="main">
 <div class="cover">
   <div class="hero wrap">
     <div class="byline">
-      <p class="edition">arXiv · November 2026</p>
-      <h1 id="title">Generative Models are Generalist <em><span>Multi-Task</span> Dense Predictors</em></h1>
-      <p class="lead">GenMTL adapts one frozen video generator to label a scene, estimate depth and surface orientation, and trace object boundaries from the same RGB image.</p>
+      <a class="edition" href="https://arxiv.org/abs/2611.41576v1">arXiv · November 2026 <span aria-hidden="true">↗</span></a>
+      <h1 id="title"><span>Generative Models</span> <span>are Generalist</span> <em>Multi-Task</em> <span>Dense Predictors</span></h1>
+      <p class="lead">From a single RGB image, GenMTL predicts semantic labels, depth, surface normals and object boundaries using one frozen video generator.</p>
     </div>
     <div class="credits">
       <p class="authors"><span>Yangyang Xu<sup>1</sup></span>, <span>Yingjie Wang<sup>2</sup></span>, <span>Xi Ye<sup>1</sup></span>, <span>Jun Zhu<sup>1</sup></span></p>
       <p class="affiliations"><span><sup>1</sup> Tsinghua University</span><span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
       <nav class="resources" aria-label="Paper resources">
-        <a class="primary" href="https://arxiv.org/pdf/2611.41576v1">Read the paper <small>PDF</small></a>
-        <a href="https://arxiv.org/abs/2611.41576v1">arXiv</a><a href="./genmtl.bib" download>BibTeX</a>
+        <a class="primary" href="https://arxiv.org/pdf/2611.41576v1">Read the paper <span aria-hidden="true">↗</span></a>
+        <a href="./genmtl.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
     <figure class="task-card" id="multi-figure">
-      <figcaption><strong>One image, four tasks</strong><a href="https://arxiv.org/pdf/2611.41576v1#page=8">NYUD-v2 · Fig. 2(b)</a></figcaption>
-      <div class="task-flow">
-        <a class="tile input" href="./assets/hero-rgb.webp" data-title="RGB input">
-          <img src="./assets/hero-rgb.webp" width="560" height="425" alt="RGB photograph of an office with a desk, chair and partition.">
-          <span>RGB input</span>
+      <figcaption class="viewer-heading">
+        <strong>One image, four tasks</strong>
+        <a href="https://arxiv.org/pdf/2611.41576v1#page=8">NYUD-v2 · Fig. 2(b) <span aria-hidden="true">↗</span></a>
+      </figcaption>
+      <div class="scene" id="scene">
+        <img id="scene-map" src="./assets/hero-semseg.webp" width="560" height="425" alt="Semantic labels of the office partition, desk and furniture." hidden>
+        <img id="scene-rgb" src="./assets/hero-rgb.webp" width="560" height="425" fetchpriority="high" alt="An office with a desk to the left of a tall partition.">
+        <span class="scene-label input-label" aria-hidden="true">RGB input</span>
+        <span class="scene-label map-label" id="scene-label" aria-hidden="true" hidden>Segmentation</span>
+        <span class="divider" aria-hidden="true" hidden><span class="grip"></span></span>
+        <input id="scene-split" type="range" min="0" max="100" value="34" aria-label="Compare RGB with semantic segmentation" hidden>
+      </div>
+      <div class="task-picker" role="group" aria-label="Choose a prediction">
+        <a class="choice" href="./assets/hero-semseg.webp" data-task="Semantic segmentation">
+          <img src="./assets/hero-semseg.webp" width="560" height="425" alt="Semantic labels of the office partition, desk and furniture."><span>Segmentation</span>
         </a>
-        <div class="predictions">
-          <a class="tile" href="./assets/hero-semseg.webp" data-title="Semantic segmentation">
-            <img src="./assets/hero-semseg.webp" width="560" height="425" alt="The office divided into semantic classes, including the large partition and the furniture.">
-            <span>Semantic segmentation</span>
-          </a>
-          <a class="tile" href="./assets/hero-depth.webp" data-title="Depth">
-            <img src="./assets/hero-depth.webp" width="560" height="425" alt="Predicted depth across the partition, desk and back wall of the office.">
-            <span>Depth</span>
-          </a>
-          <a class="tile" href="./assets/hero-normals.webp" data-title="Surface normals">
-            <img src="./assets/hero-normals.webp" width="560" height="425" alt="Predicted surface orientations of the same office, encoded in color.">
-            <span>Surface normals</span>
-          </a>
-          <a class="tile" href="./assets/hero-boundaries.webp" data-title="Boundaries">
-            <img src="./assets/hero-boundaries.webp" width="560" height="425" alt="Predicted outlines of the desk, furniture and partition in the same office.">
-            <span>Boundaries</span>
-          </a>
-        </div>
+        <a class="choice" href="./assets/hero-depth.webp" data-task="Depth">
+          <img src="./assets/hero-depth.webp" width="560" height="425" alt="Estimated depth across the partition, desk and back wall."><span>Depth</span>
+        </a>
+        <a class="choice" href="./assets/hero-normals.webp" data-task="Surface normals">
+          <img src="./assets/hero-normals.webp" width="560" height="425" alt="Surface orientations on the floor, walls and office partition."><span>Normals</span>
+        </a>
+        <a class="choice" href="./assets/hero-boundaries.webp" data-task="Boundaries">
+          <img src="./assets/hero-boundaries.webp" width="560" height="425" alt="Predicted outlines of the desk, chair and partition."><span>Boundaries</span>
+        </a>
+      </div>
+      <div class="viewer-tools" hidden>
+        <span>Drag to compare</span>
+        <a id="scene-enlarge" href="./assets/hero-semseg.webp" data-title="Semantic segmentation" data-compare-rgb>Enlarge <span aria-hidden="true">↗</span></a>
       </div>
     </figure>
   </div>
@@ -64,8 +70,8 @@
 <div class="wrap body">
   <section id="cityscapes" aria-labelledby="cityscapes-title">
     <div class="section-head" id="video">
-      <h2 id="cityscapes-title">Segmentation and depth on Cityscapes</h2>
-      <p>GenMTL predicts a seven-class semantic map and a depth map from each RGB frame. At the Stuttgart crossing, the car ahead appears in blue and pedestrians in red. The depth panel shows how the road recedes toward the car on a fixed color scale.</p>
+      <h2 id="cityscapes-title">Cityscapes in motion</h2>
+      <p>GenMTL predicts seven semantic classes and depth for each frame. The road appears yellow near the camera and purple in the distance. The color scale tops out at 0.380, the 99th percentile of valid depth targets in the Cityscapes2 validation set.</p>
     </div>
     <figure class="plate video-plate">
       <video width="1600" height="344" controls playsinline muted loop preload="metadata" poster="./assets/cityscapes-stuttgart-ego-mask-poster.webp?v=2" aria-label="Stuttgart street footage, GenMTL semantic segmentation and depth, from left to right" aria-describedby="cityscapes-caption cityscapes-mask">
@@ -73,15 +79,15 @@
         <source src="./assets/cityscapes-stuttgart-ego-mask.webm?v=2" type="video/webm">
         <a href="./assets/cityscapes-stuttgart-ego-mask.mp4?v=2">Open the Stuttgart video</a>
       </video>
-      <figcaption id="cityscapes-caption">Stuttgart · 10 seconds at 17 fps</figcaption>
+      <figcaption id="cityscapes-caption"><span>Stuttgart, Germany</span><span class="measure">10 seconds · 17 fps</span></figcaption>
     </figure>
     <p class="video-reading" id="cityscapes-mask">We marked the filming car’s hood and hood ornament by hand for the light-gray “No GT annotation” overlay.</p>
     <p class="video-credit">RGB excerpt from <cite>The Cityscapes Dataset for Semantic Urban Scene Understanding</cite> (Cordts et al., CVPR 2016). <a href="https://www.cityscapes-dataset.com/">Cityscapes</a> · <a href="https://github.com/Sixkplus/TapLab/blob/319801b5f5b3eb343bead74c5c4ffc21ab5236d3/stuttgart_00.avi">Source footage</a>.</p>
   </section>
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">
-      <h2 id="method-title">Method</h2>
-      <p>A frozen Wan2.1-T2V-14B VAE encodes the image once. For each requested task, its instruction and LoRA adapter condition one transformer pass. The head combines transformer features with the predicted latent to output class labels, depths, orientations, or boundary responses.</p>
+      <h2 id="method-title">How GenMTL works</h2>
+      <p>The frozen VAE encodes the image once. For each requested task, a text instruction and a LoRA adapter guide one pass through the shared Wan2.1-T2V-14B transformer. The task head combines its final features with the predicted latent.</p>
     </div>
     <figure class="plate">
       <a class="figure-link" href="./assets/paper-method.webp" data-title="GenMTL architecture" aria-label="Enlarge the GenMTL architecture figure">
@@ -109,6 +115,7 @@
   </section>
 </div>
 </main>
+<footer class="wrap foot"><a href="https://arxiv.org/abs/2611.41576v1">arXiv:2611.41576</a><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
 <dialog id="lightbox" aria-labelledby="lightbox-title">
   <div class="lightbox-bar"><strong id="lightbox-title">Paper figure</strong><div><a id="lightbox-file" href="./assets/paper-method.webp">Original image</a><form method="dialog"><button aria-label="Close enlarged figure" autofocus>Close</button></form></div></div>
   <div class="lightbox-view"><img id="lightbox-image" alt=""><img id="rgb-overlay" src="./assets/hero-rgb.webp" width="560" height="425" alt="" hidden></div>
