@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#161722">
   <meta name="description" content="One RGB image, multiple dense predictions. Explore how GenMTL uses a shared video generator for segmentation, depth, surface normals and boundaries.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./page.js?v=5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script src="./page.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,65 +63,23 @@
 
 <div class="wrap body">
   <section id="cityscapes" aria-labelledby="cityscapes-title">
-    <div class="section-head">
-      <h2 id="cityscapes-title">Driving through Stuttgart</h2>
-      <p>The Cityscapes-trained GenMTL model predicts seven semantic classes and depth from each of 170 consecutive frames. Watch the cars ahead in both panels. Each class keeps the same color, and the depth scale stays fixed throughout the drive.</p>
+    <div class="section-head" id="video">
+      <h2 id="cityscapes-title">Segmentation and depth on Cityscapes</h2>
+      <p>GenMTL predicts a seven-class semantic map and a depth map from each RGB frame. At the Stuttgart crossing, the car ahead appears in blue and pedestrians in red. The depth panel shows how the road recedes toward the car on a fixed color scale.</p>
     </div>
     <figure class="plate video-plate">
-      <video width="1072" height="344" controls playsinline muted loop preload="metadata" poster="./assets/cityscapes-stuttgart-poster.webp" aria-label="Synchronized GenMTL segmentation and depth predictions for a continuous drive through Stuttgart" aria-describedby="cityscapes-caption">
-        <source src="./assets/cityscapes-stuttgart.mp4" type="video/mp4">
-        <source src="./assets/cityscapes-stuttgart.webm" type="video/webm">
-        <a href="./assets/cityscapes-stuttgart.mp4">Download the Stuttgart video</a>
+      <video width="1600" height="344" controls playsinline muted loop preload="metadata" poster="./assets/cityscapes-stuttgart-ego-mask-poster.webp" aria-label="Stuttgart street footage, GenMTL semantic segmentation and depth, from left to right" aria-describedby="cityscapes-caption cityscapes-mask">
+        <source src="./assets/cityscapes-stuttgart-ego-mask.mp4" type="video/mp4">
+        <source src="./assets/cityscapes-stuttgart-ego-mask.webm" type="video/webm">
+        <a href="./assets/cityscapes-stuttgart-ego-mask.mp4">Open the Stuttgart video</a>
       </video>
-      <figcaption id="cityscapes-caption"><span>Cityscapes · Stuttgart · 10 seconds at 17 fps</span><a href="./assets/cityscapes-validation.mp4">Watch 45 separate validation examples</a></figcaption>
+      <figcaption id="cityscapes-caption">
+        <span>Stuttgart · 10 seconds at 17 fps</span>
+        <span class="video-links"><a href="./assets/cityscapes-stuttgart-ego-mask.mp4">Open MP4</a><a href="./assets/cityscapes-stuttgart.mp4">Unmasked predictions</a><a href="./assets/cityscapes-validation.mp4">45 validation examples</a></span>
+      </figcaption>
     </figure>
-    <p class="video-credit">Both videos show raw model predictions. Source footage from Cityscapes (Cordts et al., CVPR 2016). <a href="https://www.cityscapes-dataset.com/">Dataset</a> · <a href="https://github.com/Sixkplus/TapLab/blob/319801b5f5b3eb343bead74c5c4ffc21ab5236d3/stuttgart_00.avi">Original Stuttgart footage</a>.</p>
-  </section>
-  <section id="video" aria-labelledby="video-title">
-    <div class="section-head">
-      <h2 id="video-title">From indoor scenes to a city street</h2>
-      <p>A truck approaches a San Francisco crosswalk as a bus passes in the opposite lane. GenMTL processes each Waymo RGB frame with the same NYUD-v2 checkpoint and predicts four dense maps without fine-tuning.</p>
-    </div>
-    <figure class="plate video-plate">
-      <div class="video-mode" hidden>
-        <label for="semantic-view">Semantic map</label>
-        <select id="semantic-view">
-          <option value="waymo-temporal" selected>Temporally stabilized</option>
-          <option value="waymo-transfer">Raw frame predictions</option>
-        </select>
-      </div>
-      <video width="1200" height="808" controls playsinline muted preload="none" poster="./assets/waymo-temporal-poster.webp" aria-label="Waymo front camera and four synchronized predictions from the NYUD-v2 model" aria-describedby="video-caption">
-        <source src="./assets/waymo-temporal.mp4" type="video/mp4">
-        <source src="./assets/waymo-temporal.webm" type="video/webm">
-        <a href="./assets/waymo-temporal.mp4">View the four-task video</a>
-      </video>
-      <figcaption id="video-caption"><span>Waymo Open Dataset · San Francisco · Front camera · 6 seconds at 8 fps</span><a href="#wan-base">Compare with the original Wan model</a></figcaption>
-    </figure>
-    <noscript><p><a href="./assets/waymo-transfer.mp4">View the original frame-by-frame predictions</a></p></noscript>
-    <p class="video-reading">The stabilized view aligns labels from up to four earlier and four later frames using optical flow. Reliable matches vote on the displayed class. Color changes are still visible on the approaching bus. Both views show the same depth, surface normals, and boundaries.</p>
-    <p class="video-reading">In the opening frame, the boundary map traces the truck and the normals distinguish its upright rear face from the road. At five points across the clip, the depth head places the sampled patch on the truck behind the foreground asphalt. The semantic head assigns the asphalt patch to <code>floor</code> and most of the truck patch to <code>otherfurniture</code>, two of its 40 indoor classes.</p>
-    <details class="video-settings"><summary>Model and inference settings</summary>
-      <p>All four tasks use the same Wan2.1-14B checkpoint with rank-32 task adapters, selected by semantic mIoU on NYUD-v2. The model processes each frame independently. Semantic segmentation averages class probabilities over six scales and their horizontal flips. Depth, normals, and boundaries each use one unflipped 560 × 720 view. The depth panel uses one fixed color scale throughout.</p>
-      <p>Both views use the same 40-color semantic palette. Across the 47 adjacent-frame pairs, 85.4% of pixels had a match that passed the flow and color checks. Among these matches, the class changed 7.68% of the time in the raw video and 2.69% after the offline vote. This measures temporal consistency on this clip.</p>
-    </details>
-    <p class="video-credit">RGB excerpt courtesy of Waymo LLC. <cite>Waymo Open Dataset: An autonomous driving dataset</cite> (2019–2025). <a href="https://waymo.com/open/">Dataset</a> · <a href="https://waymo.com/open/terms/">Waymo Dataset License Agreement for Non-Commercial Use</a>.</p>
-  </section>
-  <section id="wan-base" aria-labelledby="wan-base-title">
-    <div class="section-head">
-      <h2 id="wan-base-title">The same clip through the original Wan model</h2>
-      <p>We gave the unadapted Wan2.1-T2V-14B four prompts, one for each task. Each generation starts from the same noisy encoding of the Waymo clip. The four panels show the RGB videos decoded by Wan’s own VAE.</p>
-    </div>
-    <figure class="plate video-plate">
-      <video width="1200" height="808" controls playsinline muted preload="none" poster="./assets/waymo-wan21-base-poster.webp" aria-label="Waymo input and original Wan RGB generations prompted for four dense tasks" aria-describedby="wan-base-caption">
-        <source src="./assets/waymo-wan21-base.mp4" type="video/mp4">
-        <a href="./assets/waymo-wan21-base.mp4">View the original Wan model’s outputs</a>
-      </video>
-      <figcaption id="wan-base-caption"><span>Original Wan2.1-T2V-14B · Video-to-video generation · Four task prompts</span><a href="#video">Compare with GenMTL</a></figcaption>
-    </figure>
-    <p class="video-reading">All four prompts produced photographic street scenes in this run. The segmentation and surface-normal views preserve the paint on the truck. At 2.4 seconds the bus is still blue in the depth view, and the boundary view shows textured asphalt around the crosswalk. The colors in these clips have no calibrated mapping to class IDs, meters, normal directions, or boundary confidence.</p>
-    <details class="video-settings"><summary>Generation settings</summary>
-      <p>Wan’s original text encoder, diffusion transformer, and VAE process the clip at 720 × 480. Each prompt uses the same initial latent (seed 42), editing strength 0.65, and guidance scale 5.0. The flow-matching Euler scheduler executes 19 steps from a 30-step schedule. The last input frame is repeated once for the temporal VAE and trimmed after decoding. <a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-14B">Model card</a> · <a href="https://huggingface.co/docs/diffusers/api/pipelines/wan#diffusers.WanVideoToVideoPipeline">Video-to-video pipeline</a>.</p>
-    </details>
+    <p class="video-reading" id="cityscapes-mask">We marked the filming car’s hood and hood ornament by hand for the light-gray “No GT annotation” overlay. This clip has no pixel-level ground truth.</p>
+    <p class="video-credit">RGB excerpt from <cite>The Cityscapes Dataset for Semantic Urban Scene Understanding</cite> (Cordts et al., CVPR 2016). <a href="https://www.cityscapes-dataset.com/">Cityscapes</a> · <a href="https://github.com/Sixkplus/TapLab/blob/319801b5f5b3eb343bead74c5c4ffc21ab5236d3/stuttgart_00.avi">Source footage</a>.</p>
   </section>
   <section id="method" aria-labelledby="method-title">
     <div class="section-head">

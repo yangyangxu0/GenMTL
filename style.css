@@ -88,15 +88,10 @@ h2 { font-size: clamp(1.95rem, 3.4vw, 3rem); line-height: 1.12; letter-spacing: 
 .section-head p { max-width: 75ch; color: #404451; font-size: 1.07rem; }
 .plate { overflow: hidden; background: white; border: 1px solid #d7d8e1; border-radius: .5rem; min-width: 0; }
 .video-plate video { display: block; width: 100%; height: auto; background: #161722; }
-.video-mode { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; padding: .55rem .85rem; }
-.video-mode label { font-size: .92rem; font-weight: 600; }
-.video-mode select { font: inherit; font-size: .92rem; padding: .3rem; color: var(--ink); background: white; border: 1px solid #b5b3c6; border-radius: .3rem; }
 .video-plate figcaption { flex-wrap: wrap; }
+.video-links { display: inline-flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .video-reading { margin-top: .9rem; max-width: 78ch; }
 .video-credit { margin-top: .7rem; color: var(--muted); font-size: .91rem; }
-.video-settings { margin-top: .9rem; color: #404451; }
-.video-settings summary { width: fit-content; cursor: pointer; font-weight: 600; }
-.video-settings p { margin-top: .4rem; max-width: 75ch; }
 .figure-link { display: block; padding: clamp(.5rem, 2vw, 1.6rem); cursor: zoom-in; }
 .figure-link img { display: block; width: 100%; height: auto; }
 .plate figcaption { padding: .7rem 1rem; gap: 1rem; justify-content: space-between; color: var(--muted); border-top: 1px solid #e6e7ec; font-size: .925rem; }
