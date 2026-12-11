@@ -8,7 +8,7 @@ const slider = document.querySelector('#rgb-share');
 const percentage = controls.querySelector('output');
 
 const semanticView = document.querySelector('#semantic-view');
-const video = document.querySelector('.video-plate video');
+const video = document.querySelector('#video video');
 if (semanticView && video) {
   semanticView.parentElement.hidden = false;
   let pendingView = null;

@@ -7,13 +7,13 @@
   <meta name="description" content="One RGB image, multiple dense predictions. Explore how GenMTL uses a shared video generator for segmentation, depth, surface normals and boundaries.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
   <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./page.js?v=4" defer></script>
+  <script src="./page.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="mast-inner wrap">
     <a class="brand" href="#main" aria-label="GenMTL home"><span class="mark" aria-hidden="true"></span>GenMTL</a>
-    <nav aria-label="Sections"><a href="#video">Video</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
+    <nav aria-label="Sections"><a href="#cityscapes">Videos</a><a href="#method">Method</a><a href="#comparisons">Comparisons</a></nav>
 </div></header>
 <main id="main">
 <div class="cover">
@@ -62,6 +62,21 @@
 </div>
 
 <div class="wrap body">
+  <section id="cityscapes" aria-labelledby="cityscapes-title">
+    <div class="section-head">
+      <h2 id="cityscapes-title">Driving through Stuttgart</h2>
+      <p>The Cityscapes-trained GenMTL model predicts seven semantic classes and depth from each of 170 consecutive frames. Watch the cars ahead in both panels. Each class keeps the same color, and the depth scale stays fixed throughout the drive.</p>
+    </div>
+    <figure class="plate video-plate">
+      <video width="1072" height="344" controls playsinline muted loop preload="metadata" poster="./assets/cityscapes-stuttgart-poster.webp" aria-label="Synchronized GenMTL segmentation and depth predictions for a continuous drive through Stuttgart" aria-describedby="cityscapes-caption">
+        <source src="./assets/cityscapes-stuttgart.mp4" type="video/mp4">
+        <source src="./assets/cityscapes-stuttgart.webm" type="video/webm">
+        <a href="./assets/cityscapes-stuttgart.mp4">Download the Stuttgart video</a>
+      </video>
+      <figcaption id="cityscapes-caption"><span>Cityscapes · Stuttgart · 10 seconds at 17 fps</span><a href="./assets/cityscapes-validation.mp4">Watch 45 separate validation examples</a></figcaption>
+    </figure>
+    <p class="video-credit">Both videos show raw model predictions. Source footage from Cityscapes (Cordts et al., CVPR 2016). <a href="https://www.cityscapes-dataset.com/">Dataset</a> · <a href="https://github.com/Sixkplus/TapLab/blob/319801b5f5b3eb343bead74c5c4ffc21ab5236d3/stuttgart_00.avi">Original Stuttgart footage</a>.</p>
+  </section>
   <section id="video" aria-labelledby="video-title">
     <div class="section-head">
       <h2 id="video-title">From indoor scenes to a city street</h2>
