@@ -33,7 +33,7 @@ h3 { font-size: clamp(1.18rem, 1.8vw, 1.48rem); line-height: 1.25; letter-spacin
 .mark i:nth-child(3) { background: #518977; border-bottom-left-radius: 70%; }
 h1 { max-width: 61rem; margin: .68rem auto .9rem; font-size: clamp(2.2rem, 4.2vw, 3.65rem); line-height: 1.06; font-weight: 710; letter-spacing: -.045em; text-wrap: balance; }
 .title-line { display: block; }
-.accent { color: #294f83; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 .authors { color: #283c57; font-size: clamp(1.02rem, 1.55vw, 1.25rem); }
 .authors span, .affiliations span { display: inline-block; }
 sup { font-size: .64em; line-height: 0; }
@@ -106,22 +106,9 @@ sup { font-size: .64em; line-height: 0; }
 .score-table .genmtl-row th { font-weight: 700; box-shadow: inset 3px 0 var(--blue); }
 .score-table .matched-st > * { border-bottom: 2px solid var(--line); }
 .score-table u, .score-key u { text-underline-offset: .14em; }
-.table-note, .score-key, .ablation-note { color: var(--muted); font-size: .86rem; }
+.table-note, .score-key { color: var(--muted); font-size: .86rem; }
 .table-note { margin-top: .55rem; }
 .score-key { margin-top: .22rem; }
-.ablation-list { margin-top: 2rem; }
-.ablation-list h3 { margin-bottom: .65rem; }
-.ablation-list details { border-top: 1px solid var(--line); }
-.ablation-list details:last-child { border-bottom: 1px solid var(--line); }
-.ablation-list summary { display: flex; align-items: center; gap: .6rem; padding: .65rem .18rem; cursor: pointer; list-style: none; font-weight: 600; }
-.ablation-list summary::-webkit-details-marker { display: none; }
-.ablation-list summary small { margin-left: auto; color: var(--muted); font-weight: 400; }
-.ablation-list summary::after { content: ""; width: .45rem; height: .45rem; margin: 0 .35rem .16rem .4rem; border: solid var(--blue); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.ablation-list details[open] > summary::after { transform: rotate(225deg); margin-bottom: -.22rem; }
-.ablation-list summary:hover { color: var(--blue); }
-.ablation-note { margin: 0 0 .55rem; }
-.ablation-note .table-source { margin-left: .25rem; }
-.ablation-list .table-scroll { margin-bottom: 1rem; }
 .citation pre { margin-top: 1rem; padding: 1.05rem 1.25rem; border: 1px solid #e2e5e9; border-radius: .3rem; background: var(--soft); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
 .citation code { font: .86rem/1.55 "IBM Plex Mono", ui-monospace, Consolas, monospace; }
 .citation-actions, .foot, .dialog-head, .dialog-controls, .dialog-foot { display: flex; align-items: center; gap: .55rem 1rem; flex-wrap: wrap; }

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="GenMTL adapts one pretrained video generator for multi-task dense prediction. Explore benchmark tables and image and video predictions on NYUD-v2, PASCAL-Context and Cityscapes.">
   <title>GenMTL · Generative Models are Generalist Multi-Task Dense Predictors</title>
-  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./style.css?v=10">
   <script src="./page.js?v=8" defer></script>
 </head>
 <body>
@@ -14,7 +14,7 @@
 <main id="main">
   <header class="paper-head wrap" aria-labelledby="title">
     <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GenMTL</div>
-    <h1 id="title">Generative Models are Generalist <span class="title-line"><span class="accent">Multi-Task</span> Dense Predictors</span></h1>
+    <h1 id="title">Generative Models are Generalist <span class="title-line"><span class="nowrap">Multi-Task</span> Dense Predictors</span></h1>
     <p class="authors"><span>Yangyang Xu<sup>1</sup></span>, <span>Yingjie Wang<sup>2</sup></span>, <span>Xi Ye<sup>1</sup></span>, <span>Jun Zhu<sup>1</sup></span></p>
     <p class="affiliations"><span><sup>1</sup> Tsinghua University</span> <span><sup>2</sup> Beijing University of Posts and Telecommunications</span></p>
     <p class="venue">arXiv · November 2026</p>
@@ -230,136 +230,6 @@
       </div>
     </fieldset>
     <p class="score-key">↑ Higher is better. ↓ Lower is better. <strong>Bold</strong> and <u>underlining</u> mark the best and second-best scores reported in each table.</p>
-    <div class="ablation-list">
-      <h3>NYUD-v2 ablations</h3>
-      <details id="ablation-4">
-        <summary><span>LoRA sharing</span><small>Table 4</small></summary>
-        <p class="ablation-note">The four tasks share one rank-16 adapter or use one rank-16 adapter each. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#S4.T4" aria-label="View Table 4 in the arXiv paper">Table 4 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 4. LoRA sharing on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 4. LoRA sharing on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Setting</th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">Shared LoRA</th><td><u>58.16</u></td><td><strong>0.3833</strong></td><td><u>16.21</u></td><td><u>81.50</u></td></tr>
-              <tr><th scope="row">Task-routed LoRA</th><td><strong>60.91</strong></td><td><u>0.3841</u></td><td><strong>15.95</strong></td><td><strong>82.30</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details id="ablation-5">
-        <summary><span>LoRA rank</span><small>Table 5</small></summary>
-        <p class="ablation-note">Each task has its own adapter. The default rank on NYUD-v2 is 32. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#S4.T5" aria-label="View Table 5 in the arXiv paper">Table 5 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 5. LoRA rank on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 5. LoRA rank on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Setting</th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">LoRA rank 8</th><td>58.18</td><td><strong>0.3800</strong></td><td>16.19</td><td>81.90</td></tr>
-              <tr><th scope="row">LoRA rank 16</th><td><u>60.91</u></td><td>0.3841</td><td>15.95</td><td>82.30</td></tr>
-              <tr><th scope="row">LoRA rank 32</th><td><strong>63.25</strong></td><td><u>0.3815</u></td><td><strong>15.23</strong></td><td><u>82.40</u></td></tr>
-              <tr><th scope="row">LoRA rank 64</th><td>59.23</td><td>0.3876</td><td><u>15.89</u></td><td><strong>83.30</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details id="ablation-6">
-        <summary><span>Task prompts</span><small>Table 6</small></summary>
-        <p class="ablation-note">Each prompt variant uses one rank-16 LoRA adapter per task. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#S4.T6" aria-label="View Table 6 in the arXiv paper">Table 6 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 6. Task prompts on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 6. Task prompts on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Prompt</th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">Task IDs</th><td>56.35</td><td>0.3915</td><td>16.32</td><td>80.60</td></tr>
-              <tr><th scope="row">Task names</th><td><u>57.74</u></td><td><u>0.3829</u></td><td><u>15.14</u></td><td><u>82.20</u></td></tr>
-              <tr><th scope="row">Shared instruction</th><td>56.95</td><td><strong>0.3807</strong></td><td><strong>15.00</strong></td><td><strong>82.30</strong></td></tr>
-              <tr><th scope="row">Full instructions (GenMTL)</th><td><strong>60.91</strong></td><td>0.3841</td><td>15.95</td><td><strong>82.30</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details id="ablation-11">
-        <summary><span>LoRA parameter budget</span><small>Table 11</small></summary>
-        <p class="ablation-note">Counts include adapter weights only. All three settings are evaluated after 20k updates. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#A3.T11" aria-label="View Table 11 in the arXiv paper">Table 11 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 11. LoRA parameter budget on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 11. LoRA parameter budget on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Setting</th>
-              <th scope="col">LoRA params<small>M</small></th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">Shared (r=16)</th><td><strong>52.43</strong></td><td>58.16</td><td><u>0.3833</u></td><td>16.21</td><td>81.5</td></tr>
-              <tr><th scope="row">Shared (r=64)</th><td><u>209.72</u></td><td><u>59.46</u></td><td><strong>0.3822</strong></td><td><u>16.14</u></td><td><u>82.1</u></td></tr>
-              <tr><th scope="row">Task-routed (4 × 16)</th><td><u>209.72</u></td><td><strong>60.91</strong></td><td>0.3841</td><td><strong>15.95</strong></td><td><strong>82.3</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details id="ablation-12">
-        <summary><span>Wan backbones</span><small>Table 12</small></summary>
-        <p class="ablation-note">Each backbone uses a separate rank-16 adapter for each of the four tasks. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#A3.T12" aria-label="View Table 12 in the arXiv paper">Table 12 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 12. Wan backbones on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 12. Wan backbones on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Backbone</th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">Wan2.1-T2V-1.3B</th><td>49.38</td><td>0.4200</td><td>16.40</td><td>81.7</td></tr>
-              <tr><th scope="row">Wan2.1-T2V-14B</th><td><strong>60.91</strong></td><td><strong>0.3841</strong></td><td><u>15.95</u></td><td><strong>82.3</strong></td></tr>
-              <tr><th scope="row">Wan2.2-T2V-A14B</th><td><u>58.56</u></td><td><u>0.3852</u></td><td><strong>15.00</strong></td><td>82.1</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details id="ablation-13">
-        <summary><span>Feature–latent fusion</span><small>Table 13</small></summary>
-        <p class="ablation-note">Both variants use rank-16 task adapters. The latent-only variant zeros the final DiT features before fusion. <a class="table-source" href="https://arxiv.org/html/2611.41576v1#A4.T13" aria-label="View Table 13 in the arXiv paper">Table 13 in the paper <span aria-hidden="true">↗</span></a></p>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Table 13. Feature–latent fusion on NYUD-v2">
-          <table class="score-table">
-            <caption class="sr-only">Table 13. Feature–latent fusion on NYUD-v2</caption>
-            <thead><tr>
-              <th scope="col">Decoder input</th>
-              <th scope="col">SemSeg<small>mIoU ↑</small></th>
-              <th scope="col">Depth<small>RMSE (m) ↓</small></th>
-              <th scope="col">Normals<small>mErr (°) ↓</small></th>
-              <th scope="col">Boundary<small>odsF ↑</small></th>
-            </tr></thead>
-            <tbody>
-              <tr><th scope="row">Latent only</th><td>58.67</td><td>0.3913</td><td>15.97</td><td>82.0</td></tr>
-              <tr><th scope="row">Latent + DiT feature</th><td><strong>60.91</strong></td><td><strong>0.3841</strong></td><td><strong>15.95</strong></td><td><strong>82.3</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </div>
   </section>
 
   <section class="content-section band" id="comparisons" aria-labelledby="comparisons-title">
